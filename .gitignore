@@ -1,20 +1,38 @@
-# ── Build outputs ──────────────────────────────
-springboot-backend/target/
-frontend/dist/
-frontend/node_modules/
+# ===================================================
+# TransparentProcure — .gitignore
+# ===================================================
 
-# ── Logs ───────────────────────────────────────
+# ── Environment & Secrets (NEVER commit these) ────
+.env
+*.env
+!.env.example
+
+# ── Maven build output ────────────────────────────
+springboot-backend/target/
+
+# ── Node / Vite build output ──────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production
+
+# ── Logs ──────────────────────────────────────────
 *.log
+logs/
 /tmp/
 
-# ── IDE / OS ───────────────────────────────────
+# ── IDE / Editor ──────────────────────────────────
 .idea/
 *.iml
+*.ipr
+*.iws
 .vscode/
+*.swp
+*.swo
 .DS_Store
+Thumbs.db
+
+# ── Dev environment tools ─────────────────────────
 .marscode/
 .qoder/
 arms_cache/
-
-# ── Environment secrets ────────────────────────
-# frontend/.env is intentionally tracked (no real secrets, only localhost URLs)
